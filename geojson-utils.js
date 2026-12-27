@@ -268,6 +268,11 @@
     }
 
     f = gju.area(polygon) * 6;
+    if (f === 0 && points.length && points.every(function (point) {
+      return point[0] === points[0][0] && point[1] === points[0][1]
+    })) {
+      return { 'type': 'Point', 'coordinates': points[0].slice(0, 2) }
+    }
     return {
       'type': 'Point',
       'coordinates': [y / f, x / f]
