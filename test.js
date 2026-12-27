@@ -33,6 +33,17 @@ var centroid = gju.rectangleCentroid(box)
 if (centroid.coordinates[0] !== 5) throw new Error()
 if (centroid.coordinates[1] !== 5) throw new Error()
 
+var repeated = [-112.03086, 33.653759]
+var pointPolygon = {type: 'Polygon', coordinates: [[repeated, repeated.slice(), repeated.slice(), repeated.slice()]]}
+var center = gju.centroid(pointPolygon)
+if (center.type !== 'Point' || center.coordinates[0] !== repeated[0] || center.coordinates[1] !== repeated[1]) {
+  throw new Error('Expected the centroid to be the repeated point')
+}
+
+var rectangle = {type: 'Polygon', coordinates: [[[1, 2], [7, 2], [7, 4], [1, 4], [1, 2]]]}
+var rectangleCenter = gju.centroid(rectangle)
+if (rectangleCenter.coordinates[0] !== 4 || rectangleCenter.coordinates[1] !== 3) throw new Error()
+
 var fairyLand = {"type": "Point", "coordinates": [-122.260000705719, 37.80919060818706]}
 var navalBase = {"type": "Point", "coordinates": [-122.32083320617676, 37.78774223089045]}
 if (Math.floor(gju.pointDistance(fairyLand, navalBase)) !== 5852) throw new Error()
